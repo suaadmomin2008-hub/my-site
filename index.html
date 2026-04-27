@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>suaad shop | Modern Store</title>
+    <style>
+        /* Base Styles */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f4f4; color: #333; }
+
+        /* Header & Navigation */
+        header { background: #232f3e; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #febd69; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://unsplash.com'); 
+                height: 300px; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+
+        /* Product Grid */
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        
+        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.2s; text-align: center; }
+        .card:hover { transform: translateY(-5px); }
+        .card img { max-width: 100%; height: 200px; object-fit: contain; margin-bottom: 15px; }
+        .price { color: #B12704; font-size: 1.2rem; font-weight: bold; margin: 10px 0; }
+        
+        .btn { background: #ffd814; border: 1px solid #fcd200; padding: 8px 20px; border-radius: 20px; cursor: pointer; width: 100%; font-weight: 500; }
+        .btn:hover { background: #f7ca00; }
+
+        /* Footer */
+        footer { background: #232f3e; color: white; text-align: center; padding: 2rem; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">QuickShop</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#products">Products</a>
+            <a href="#">Cart (0)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Big Summer Sale</h1>
+            <p>Up to 50% off on all electronics</p>
+        </div>
+    </section>
+
+    <div class="container" id="products">
+        <h2 style="margin-bottom: 20px;">Featured Products</h2>
+        <div class="grid">
+            <!-- Product 1 -->
+            <div class="card">
+                <img src="image1.jpg" alt="Headphones">
+                <h3>Wireless Headphones</h3>
+                <p class="price">$99.00</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="card">
+                <img src="image2.jpg" alt="Watch">
+                <h3>Smart Watch</h3>
+                <p class="price">$149.00</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="card">
+                <img src="image3.jpg" alt="Camera">
+                <h3> Camera</h3>
+                <p class="price">$299.00</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 suaad shop. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let count = 0;
+        function addToCart() {
+            count++;
+            document.querySelector('nav a:last-child').innerText = Cart (${count});
+            alert("Item added to cart!");
+        }
+    </script>
+
+</body>
+</html>
